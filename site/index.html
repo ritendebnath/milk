@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>What does your milk packet mean?</title>
+<meta name="claude:search" content="A simple guide to packet milk in India. Tap a milk type to see its fat, learn what pasteurised, homogenised, raw and UHT mean, get a pick for gym, office, chai or kids, tap a map of India to see brands state by state, look up a brand, learn home purity tests and play a true or false game. Blue, black and white with milk pouches.">
+<meta name="description" content="toned, pasteurised, homogenised. what the words on your milk packet mean, in simple words, which one to buy, how to check it, and the brands in every state of india.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg">
+<meta property="og:title" content="what does your milk packet mean?"><meta property="og:description" content="toned, pasteurised, homogenised, in simple words. plus the milk brands in every state of india."><meta property="og:image" content="https://milk.ritendn.com/share.png"><meta property="og:url" content="https://milk.ritendn.com/"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Mukta:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--blue:#0026f5;--fat:#ffd34d;--bg:light-dark(#fff,#050505);--ink:light-dark(#000,#fff);--soft:light-dark(#4a4a4a,#c4c4c4);--line:light-dark(#d9d9d9,#383838);--link:light-dark(#0026f5,#9dadff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,select,summary,.big{font-family:"Baloo 2",system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.02;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,44px);line-height:1.08;font-weight:800;text-wrap:balance}
+h3{font-size:24px;line-height:1.2;font-weight:700}
+section,footer{padding:72px max(20px,calc(50vw - 540px))}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--fat);outline-offset:3px}
+.lead{color:var(--soft);margin-top:10px;max-width:56ch}
+
+.hero{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-areas:"t p" "c p" "a p";column-gap:56px;align-items:center;padding-block:56px}
+.top{grid-area:t}.top p{margin-top:14px;font-size:20px}
+.pick{grid-area:c;display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
+.pick button{min-height:48px;padding:4px 18px;border:2px solid #fff;border-radius:8px;background:none;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+.pick button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.ans{grid-area:a;min-height:122px}
+.ans .big{font-size:30px;font-weight:700;line-height:1.15}
+.ans p+p{margin-top:8px}
+.packet{grid-area:p;width:100%;max-width:330px;justify-self:center;margin:0}
+.packet svg{display:block;width:100%}
+.packet figcaption{text-align:center;font-size:16px;margin-top:8px}
+.drop{fill:var(--fat);transition:opacity .25s}.drop.off{opacity:0}
+
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:40px}
+.four svg{width:100%;max-width:150px;display:block;margin-bottom:14px}
+.four p{color:var(--soft);margin-top:6px}
+
+.read{background:#000;color:#fff}
+.read ul{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px}
+.read li{border-top:3px solid #fff;padding-top:12px}
+.read b{display:block;font:700 26px/1.2 "Baloo 2",sans-serif}
+
+nav{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:0 max(12px,calc(50vw - 552px));scrollbar-width:none}
+nav a{flex:none;padding:12px;color:var(--ink);text-decoration:none;font:700 17px/1.3 "Baloo 2",sans-serif}nav a:hover{text-decoration:underline}
+section{scroll-margin-top:48px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips button{min-height:46px;padding:4px 16px;border:2px solid var(--ink);border-radius:8px;background:none;color:var(--ink);font-size:17px;font-weight:700;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.pouch{position:relative;width:100%;max-width:120px;aspect-ratio:180/312;background:center/contain no-repeat;display:block}
+.pouch b{position:absolute;inset:34% 3% auto;height:30%;display:grid;place-items:center;padding:0 14%;text-align:center;color:#fff;font:700 clamp(13px,1.2em,20px)/1.05 "Baloo 2",sans-serif}
+.p-dbl b{color:#000}
+.p-full{background-image:url(pouch-full.webp)}.p-std{background-image:url(pouch-std.webp)}.p-toned{background-image:url(pouch-toned.webp)}.p-dbl{background-image:url(pouch-dbl.webp)}.p-skim{background-image:url(pouch-skim.webp)}.p-cow{background-image:url(pouch-cow.webp)}.p-buf{background-image:url(pouch-buf.webp)}.p-other{background-image:url(pouch-other.webp)}
+.box{display:block;width:100%;max-width:104px;margin-bottom:6px}
+.say3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}.say3 b{display:block;font:800 30px/1.15 "Baloo 2",sans-serif}.say3 p{margin-top:6px}
+.steps{counter-reset:n;list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}.steps li{counter-increment:n;border-top:2px solid var(--ink);padding:16px 0 22px 56px;position:relative}.steps li::before{content:counter(n);position:absolute;left:0;top:10px;font:800 38px/1 "Baloo 2",sans-serif;color:var(--link)}.steps b{display:block;font:700 22px/1.25 "Baloo 2",sans-serif}
+.pickme{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center;margin-top:32px;min-height:270px}
+.pickme .two{display:flex;gap:12px}.pickme .pouch{width:132px;max-width:none}
+.pickme h3{font-size:30px}.pickme p{margin-top:8px;max-width:58ch}.pickme .why{color:var(--soft)}
+.step{display:flex;align-items:center;gap:14px;font:700 24px/1.2 "Baloo 2",sans-serif;margin-top:24px;flex-wrap:wrap}
+.step button{width:48px;height:48px;border-radius:8px;border:0;background:#fff;color:#0026f5;font-size:28px;font-weight:800;line-height:1;cursor:pointer}
+.blue{background:var(--blue);color:#fff}.blue .lead{color:#fff}
+.bars{margin-top:28px;display:grid;gap:12px}
+.bars div{display:grid;grid-template-columns:130px minmax(0,1fr) 190px;gap:16px;align-items:center}
+.bars i{display:block;height:30px;background:var(--fat);border-radius:0 6px 6px 0;transition:width .3s}
+.bars+.lead{margin-top:24px}
+.bars span:last-child{font-variant-numeric:tabular-nums}
+.near{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;margin-top:28px;align-items:start}
+.map{position:sticky;top:64px}.map svg{width:100%;max-height:74vh;display:block;overflow:visible}
+.map path{fill:light-dark(#dfe4ff,#1b2a86);stroke:var(--bg);stroke-width:2;cursor:pointer}
+.map path:hover{fill:light-dark(#aab6ff,#4257e0)}.map path.on{fill:var(--blue)}:root .map path.on{stroke:var(--ink)}
+.map .dot{fill:transparent;stroke:none}
+.map small{font-size:14px;color:var(--soft)}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ctl label{font-weight:600}.ctl select,.find{display:block;width:100%;min-height:48px;font:700 18px "Baloo 2",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:8px;padding:4px 10px;margin-top:4px}
+.near .chips{margin-top:16px}.near .chips button{padding:2px 12px;font-size:16px;min-height:44px}
+#more-b{border-style:dashed}#one{scroll-margin-top:56px}#where{scroll-margin-top:56px}
+#where{margin-top:28px;font-size:34px}
+.br{border-top:2px solid var(--ink);padding:16px 0 24px;margin-top:16px}.br>p{color:var(--soft)}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:18px 14px;margin-top:14px}
+.row div{font-size:16px;line-height:1.25}.row .pouch{margin-bottom:6px}.row strong{display:block;font-weight:600}.row em{font-style:normal;color:var(--soft)}
+.find{max-width:420px;margin-top:20px}
+.all{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.blue .br{border-color:#fff}.blue .check li{border-color:#fff8}#boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:12px}.blue .row em{color:#dfe4ff}
+.black{background:#000;color:#fff}.black .lead,.black .br>p,.black .row em{color:#c4c4c4}.black .chips button,.black .find{border-color:#fff;color:#fff;background:#000}.black .chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}.black .br{border-color:#fff}.black .chips{max-height:none}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}
+.facts b{display:block;font:800 54px/1 "Baloo 2",sans-serif;color:var(--link)}.facts p{margin-top:8px}
+.sub{margin-top:56px;font-size:30px}
+.tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:24px}
+.tests svg{width:100%;max-width:220px;display:block;margin-bottom:12px}.tests p{margin-top:6px}.tests .soft{color:var(--soft)}
+.check{margin:20px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.check li{border-top:1px solid var(--line);padding:14px 0}.check b{display:block;font:700 21px/1.3 "Baloo 2",sans-serif}
+.game .q{font:800 clamp(28px,4.4vw,44px)/1.12 "Baloo 2",sans-serif;margin-top:20px;min-height:2.3em;max-width:22ch}
+.game .say{min-height:3.2em;margin-top:18px;max-width:60ch;font-size:20px}
+.game button{min-height:56px;padding:4px 28px;border:2px solid #fff;border-radius:8px;background:none;color:#fff;font-size:22px;font-weight:700;cursor:pointer;margin:18px 10px 0 0}.game button:hover,.game #next{background:#fff;color:#0026f5}
+.note{font-size:16px;color:var(--soft);margin-top:20px;max-width:68ch}
+
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font-size:22px;font-weight:700;line-height:1.3;padding:12px 0;cursor:pointer}
+details p{max-width:64ch;color:var(--soft);padding-bottom:16px}
+.qs h2{margin-bottom:24px}
+footer{background:var(--blue);color:#fff;padding-block:40px;font-size:16px}
+footer a{color:#fff}footer p{max-width:75ch}footer p+p{margin-top:12px}
+
+@media(max-width:760px){
+section{padding-block:52px}
+.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "c" "a";padding-block:32px 40px}
+.top p{font-size:18px}.packet{max-width:190px;margin-top:20px}
+.packet figcaption{width:290px;margin-left:-50px}
+.pick{margin:22px 0;gap:8px}.pick button{padding:4px 13px;font-size:17px}
+.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}.four svg{max-width:120px}.four h3{font-size:21px}
+.read ul{grid-template-columns:minmax(0,1fr)}
+nav a{padding:12px 9px;font-size:16px}
+.pickme{grid-template-columns:minmax(0,1fr);gap:20px}.pickme .pouch{width:104px}
+.bars div{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.bars i{grid-column:1/-1;grid-row:2;height:22px}
+.near{grid-template-columns:minmax(0,1fr);gap:24px}.map{position:static}
+.facts,.tests,.check,.say3,.steps,#boxes{grid-template-columns:minmax(0,1fr)}
+.tests svg{max-width:180px}
+}
+@media(prefers-reduced-motion:reduce){.drop,.bars i{transition:none}}
+</style></head><body>
+<main>
+<section class="hero">
+<div class="top"><h1>what does your milk packet mean?</h1><p>toned, double toned, full cream. it's only about how much fat is in the milk. tap one.</p></div>
+<figure class="packet"><svg viewBox="0 0 300 380" role="img" aria-labelledby="cap">
+<path fill="#fff" d="M22 8l16 10 16-10 16 10 16-10 16 10 16-10 16 10 16-10 16 10 16-10 16 10 16-10 16 10 16-10 16 10 16-10V44C290 130 290 250 278 336v36l-16-10-16 10 -16-10-16 10 -16-10-16 10 -16-10-16 10 -16-10-16 10 -16-10-16 10 -16-10-16 10 -16-10-16 10V336C10 250 10 130 22 44Z"/>
+<path d="M22 44h256M22 336h256" stroke="#0026f5" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="150" y="86" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="36" fill="#0026f5" id="pname">toned</text>
+<text x="150" y="112" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="700" font-size="22" fill="#000">milk, 1 litre</text>
+<g id="drops"></g></svg>
+<figcaption id="cap"></figcaption></figure>
+<div class="pick" id="pick" role="group" aria-label="type of milk"></div>
+<div class="ans" id="ans" aria-live="polite"></div>
+</section>
+
+<nav aria-label="sections"><a href="#words">pasteurised?</a><a href="#pick-mine">which one for me</a><a href="#near">india map</a><a href="#brands">brands</a><a href="#tetra">tetra pack</a><a href="#local">local dairy</a><a href="#purity">is it pure?</a><a href="#game">true or false</a><a href="#more">more</a></nav>
+<section id="words">
+<h2>the other words on the packet</h2>
+<p class="lead">these have nothing to do with fat. they tell you what was done to the milk before it reached you.</p>
+<div class="four" id="four"></div>
+</section>
+
+<section class="read">
+<h2>so "pasteurised homogenised toned milk" means</h2>
+<ul><li><b>germs killed</b>that's pasteurised</li><li><b>malai mixed in</b>that's homogenised</li><li><b>less fat</b>that's toned</li></ul>
+</section>
+
+<section id="pick-mine">
+<h2>which milk is right for you?</h2>
+<p class="lead">there's no best milk. it depends on what you need it for. tap the one that sounds like you.</p>
+<div class="chips" id="uses" role="group" aria-label="what you need milk for"></div>
+<div class="pickme" id="use" aria-live="polite"></div>
+<p class="note">this is general information, not medical advice. if you have diabetes, kidney or heart trouble, or a milk allergy, ask your doctor what suits you.</p>
+</section>
+
+<section class="blue">
+<h2>how much fat is that in a month?</h2>
+<div class="step"><button type="button" id="less" aria-label="one glass less">&minus;</button><span id="cups" aria-live="polite"></span><button type="button" id="plus" aria-label="one glass more">+</button></div>
+<div class="bars" id="bars"></div>
+<p class="lead">one glass is 250 ml, and a month is 30 days. a spoon is 5 g. the numbers are rounded.</p>
+</section>
+
+<section id="near">
+<h2>milk near you</h2>
+<p class="lead">tap your state on the map, or pick a city.</p>
+<div class="near"><div class="map"><svg id="map" role="group" aria-label="map of india"></svg><small>map: <a href="https://www.openstreetmap.org/copyright">© openstreetmap contributors</a>. for finding milk only, not an official map.</small></div>
+<div><div class="ctl"><label>state <select id="state"></select></label><label>type of milk <select id="type"></select></label></div>
+<div class="chips" id="cities" role="group" aria-label="cities"></div>
+<h3 id="where" tabindex="-1"></h3><div id="list" aria-live="polite"></div></div></div>
+</section>
+
+<section class="black" id="brands">
+<h2>look up a brand</h2>
+<p class="lead">see every type of milk we've found from one brand, and where it's sold.</p>
+<input class="find" id="find" type="search" placeholder="type a brand, like amul" aria-label="search for a brand" autocomplete="off">
+<div class="chips all" id="all"></div>
+<div id="one" aria-live="polite"></div>
+<p class="note" style="color:#c4c4c4">the pouches are illustrations, not real packets. we use one colour for each type of milk, so real packets will look different. the number is the fat. a plus sign, like "3%+", means we couldn't confirm the brand's own number, so it's the least that type must have by law. the city lists were checked on a grocery app on 27 december 2026. this isn't every brand in india, and shops change what they stock. check the packet.</p>
+</section>
+
+<section class="blue" id="tetra">
+<h2>no fresh milk nearby? tetra pack is fine</h2>
+<p class="lead">if you live in a small town, or the milk van doesn't reach you, long life milk is a safe choice. it's real milk, not a powder drink.</p>
+<div class="say3"><div><b>is it safe?</b><p>yes. it's heated to at least 135°c for a few seconds, which kills the germs. then it's sealed in a clean pack so new ones can't get in. you don't need to boil it.</p></div><div><b>what's in it?</b><p>on a plain pack, just milk. amul says it adds no water, no powder and no preservatives. it lasts because of the heat and the seal.</p></div><div><b>is it as good?</b><p>the protein and calcium are about the same as packet milk. it loses a little of some vitamins, and it can taste slightly cooked.</p></div></div>
+<h3 class="sub">which one should you pick?</h3>
+<ul class="check"><li><b>read the ingredients</b>it should say only milk, like "toned milk". "dairy whitener", "milk drink" and flavoured packs are different things.</li><li><b>don't trust the name, check the fat</b>amul gold is 6% fat in the fresh pouch, but 4.5% in the tetra pack. slim n trim is double toned in the pouch, but skimmed in the tetra pack.</li><li><b>look at the date and the pack</b>most last 90 to 180 days. skip any pack that's puffed up, leaking or badly dented.</li><li><b>no fridge at home?</b>buy the small 200 ml packs and finish one at a time. once it's open, it needs a fridge, and you should use it within 2 days.</li></ul>
+<h3 class="sub">long life milk you can find</h3>
+<p class="lead">we checked a grocery app in 10 cities, and amul's tetra packs were in all of them. in smaller towns, that's the one you're most likely to see.</p>
+<div id="boxes"></div>
+</section>
+
+<section id="local">
+<h2>buying milk straight from a local dairy?</h2>
+<p class="lead">it can be fresh and lovely. but fresh doesn't mean germ-free, even if the cow looks healthy. here's how to do it safely.</p>
+<ol class="steps">
+<li><b>look at the place</b>the shed, the buckets and the person's hands should be clean. the udder should be washed before milking.</li>
+<li><b>ask a few simple questions</b>are any animals sick or on medicine right now? milk from an animal on antibiotics shouldn't be sold until the vet says it's okay. are they vaccinated?</li>
+<li><b>ask for their fssai registration</b>in march 2026, fssai said independent milk sellers must be registered. it's okay to ask.</li>
+<li><b>take your own steel can</b>wash it with hot water and soap, dry it, and use one with a lid. avoid old plastic bottles.</li>
+<li><b>get it home fast</b>boil it or put it in the fridge within 2 hours of milking. within 1 hour if it's really hot outside.</li>
+<li><b>always boil it</b>let it come to a full boil and keep it there for a few minutes, stirring. this kills the germs that cause illnesses like brucellosis.</li>
+<li><b>cool it and keep it cold</b>put it in the fridge as soon as it cools, and finish it by the next day.</li>
+<li><b>test it sometimes</b>the three home tests below take five minutes. do them when you try a new seller, and once in a while after that.</li>
+</ol>
+<div class="facts"><div><b>8%</b><p>that's how many raw milk sellers kept their milk chilled, in a 2017 survey of 244 milk sellers in assam and haryana. so ask how long the milk has been out.</p></div><div><b>never raw</b><p>that goes for everyone. but children, pregnant women, older people and anyone who's unwell can get the sickest. don't make paneer or lassi from unboiled milk either.</p></div><div><b>see a doctor</b><p>if you get a fever, body pain or sweating that won't go away after drinking raw milk. tell them you drank it. it helps them find the cause.</p></div></div>
+</section>
+
+<section id="purity" style="padding-top:0">
+<h2>is your milk pure?</h2>
+<p class="lead">mostly it's safe, but it isn't always as good as the packet says. here's what india's own checks found.</p>
+<div class="facts"><div><b>93%</b><p>of 6,432 samples were safe to drink in india's big national survey in 2018. only 12 had harmful things mixed in.</p></div><div><b>4 in 10</b><p>samples in that survey still missed a quality mark, mostly too little fat or too little of the other milk solids.</p></div><div><b>37%</b><p>of the milk and dairy samples that food officers tested in 2025-26 didn't meet the standards. this includes other dairy products, and it doesn't mean all of them were unsafe.</p></div></div>
+<h3 class="sub">three tests you can do at home</h3>
+<div class="tests" id="tests"></div>
+<p class="note">these can't catch everything. don't drink the milk you've tested. if something looks wrong, save the packet and complain to fssai through its food safety connect app.</p>
+<h3 class="sub">before you buy, look for these</h3>
+<ul class="check"><li><b>the type of milk</b>full cream, toned and so on. this is what you're paying for.</li><li><b>the word "pasteurised"</b>it means the germs were killed. "raw" means boil it.</li><li><b>the use by date</b>packet milk is often good for only about 2 days, even in the fridge.</li><li><b>fssai licence number</b>14 digits, next to the fssai logo.</li><li><b>is it cold?</b>if the packets are sitting out in the heat, buy somewhere else.</li><li><b>is it sealed and flat?</b>skip packets that leak or look puffed up.</li></ul>
+</section>
+
+<section class="blue game" id="game">
+<h2>true or false?</h2>
+<p class="q" id="q"></p><p class="say" id="say" aria-live="polite"></p>
+<div id="btns"></div>
+</section>
+
+<section class="qs" id="more">
+<h2>things you might still be wondering</h2>
+<details><summary>do i need to boil packet milk?</summary><p>if it's pasteurised, sealed and stayed cold, many experts say you don't need to. some advice in india, including a government-published consumer test, still says to boil it once. so boil it if you want to, or if you're not sure it stayed cold. just don't keep boiling it again and again. raw milk is different. always boil that.</p></details>
+<details><summary>is toned milk just milk with water added?</summary><p>no. the fat is brought down, usually by mixing in skimmed milk. but the rest of the good stuff, like protein and calcium, still has to meet a legal minimum.</p></details>
+<details><summary>cow milk or buffalo milk?</summary><p>buffalo milk is thicker and has more fat, at least 5% by law. cow milk is lighter, at least 3.2%. if the packet doesn't say cow or buffalo, it can be a mix of both.</p></details>
+<details><summary>what is a2 milk?</summary><p>it's milk with one kind of protein, called a2, and it usually costs more. india's food regulator, fssai, said in 2019 that its standards don't separate a1 and a2 milk, and its experts didn't find enough evidence to say one is healthier.</p></details>
+<details><summary>do packet colours mean anything?</summary><p>only within one brand. blue is often toned, but the colours aren't the same everywhere. read the words, not the colour.</p></details>
+</section>
+</main>
+<footer>
+<p>made by <a href="https://ritendn.com">@ritendn</a>, because i was confused at the shop too.</p>
+<p>the milk types and minimum fat come from <a href="https://fssai.gov.in/upload/uploadfiles/files/2_%20Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf">fssai</a>. raw milk safety from the <a href="https://cdc.gov/food-safety/foods/raw-milk.html">cdc</a>. a2 from <a href="https://mail.fssai.gov.in/upload/uploadfiles/files/FAQs_Get_Food_Fact_Right_Milk_06_05_2019.pdf">fssai's milk faq</a>. boiling from <a href="https://www.theweek.in/news/health/2025/12/05/fact-check-should-you-stop-boiling-packaged-milk.amp.html">the week</a> and <a href="https://consumeraffairs.nic.in/sites/default/files/file-uploads/ctocpas/Packaged%20Toned%20Milk.pdf">consumer affairs</a>. survey numbers from <a href="https://fssai.gov.in/upload/press_release/2018/11/5beaab0190f20Press_Release_Milk_Survey_Report_13_11_2018.pdf">fssai</a>, <a href="https://science.thewire.in/health/india-milk-survey-safety-quality/">the wire science</a> and <a href="https://eng.ruralvoice.in/national/milk-quality-concerns-deepen-37-pc-of-samples-fail-fssai-standards-in-fy26-over-11700-cases-filed.html">rural voice</a>. home tests from <a href="https://www.downtoearth.org.in/health/how-to-check-if-your-milk-is-adulterated-57584">down to earth</a>, using fssai's booklet. milk after exercise from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2569005">a 2008 review</a>. daily amounts from <a href="https://www.stackumbrella.com/informative/how-much-milk-is-enough-every-day-check-indias-2024-nutrition-guidelines">a report on icmr-nin's 2024 guidelines</a>. uht milk from <a href="https://amul.com/products/amul-uhttaaza-info.php">amul</a> and <a href="https://www.tetrapak.com/en-gb/insights/food-categories/dairy/uht-faq">tetra pak</a>, who sell it. raw milk sellers from <a href="https://public-pages-files-2025.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2022.1058384/pdf">a 2022 study</a>, boiling and brucellosis from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12116086/">a 2025 study</a>, the 2 hour rule from the <a href="https://www.fda.gov/food/buy-store-serve-safe-food/dangers-raw-milk-unpasteurized-milk-can-pose-serious-health-risk">fda</a>, and seller registration from <a href="https://www.foodtechnetwork.in/fssai-directs-independent-milk-producers-and-vendors-to-obtain-mandatory-registration/">foodtechnetwork</a>. babies from the <a href="https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/cows-milk-and-milk-alternatives.html">cdc</a>. lactose from <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/eating-diet-nutrition">niddk</a>. foam from <a href="https://ricardocuisine.com/en/articles/food-chemistry/521-the-facts-about-milk-foam">ricardo</a>. brand details come from brand websites, store listings and news reports, checked in december 2026. not linked to any milk brand.</p>
+</footer>
+<script src="india-map.js"></script>
+<script src="milk-data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+/* ---- the five fat types. spoons = 5g spoons of fat in a litre ---- */
+const kinds=[
+{n:'full cream',fat:'6%',s:12,t:'the thickest and creamiest.',g:'kheer, paneer, dahi and thick chai'},
+{n:'standardised',fat:'4.5%',s:9,t:'the middle one. creamy, but not heavy.',g:'chai, dahi and drinking'},
+{n:'toned',fat:'3%',s:6,t:'half the fat of full cream.',g:'everyday chai, coffee and drinking'},
+{n:'double toned',fat:'1.3%',s:3,t:'very little fat. thin and light.',g:'a lighter glass of milk, or cereal'},
+{n:'skimmed',fat:'0.5% or less',s:1,t:'almost no fat. the thinnest one.',g:'keeping fat as low as possible'}];
+const drop=(x,y,k=1,c='')=>`<path class="${c}" transform="translate(${x} ${y}) scale(${k})" d="M0-18C8-6 13 0 13 7A13 13 0 0 1-13 7C-13 0-8-6 0-18Z"/>`;
+let d='';for(let i=0;i<12;i++){const x=78+i%4*48,y=164+(i/4|0)*58;d+=`<g fill="none" stroke="#b9c2ff" stroke-width="1.5">${drop(x,y,1.15)}</g>`+drop(x,y,1.15,'drop')}
+$('drops').innerHTML=d;
+$('pick').innerHTML=kinds.map((k,i)=>`<button type="button" id="k${i}">${k.n}</button>`).join('');
+const show=i=>{const k=kinds[i];
+ kinds.forEach((_,j)=>$('k'+j).setAttribute('aria-pressed',j===i));
+ document.querySelectorAll('.drop').forEach((e,j)=>e.classList.toggle('off',j>=k.s));
+ $('pname').textContent=k.n;
+ $('cap').textContent=`about ${k.s} small ${k.s>1?'spoons':'spoon'} of fat in a litre`;
+ $('ans').innerHTML=`<p class="big">${k.fat} fat</p><p>${k.t}</p><p>good for ${k.g}.</p>`};
+kinds.forEach((_,i)=>$('k'+i).onclick=()=>show(i));show(2);
+
+/* ---- four glasses ---- */
+const glass=(cream,germs,box)=>{
+ const body=box?'<path d="M22 34h96v112H22z" fill="#fff" stroke="#0026f5" stroke-width="4"/><path d="M22 34l14-20h68l14 20z" fill="#0026f5" stroke="#0026f5" stroke-width="4" stroke-linejoin="round"/>'
+ :'<path d="M18 14h104l-12 132H30z" fill="#fff" stroke="#0026f5" stroke-width="4" stroke-linejoin="round"/>';
+ let s='';
+ if(cream==='top')s='<path d="M21 34h98l-2.400 26C104 68 96 56 82 62S56 68 44 61 30 64 23.300 58Z" fill="#ffd34d"/>';
+ else for(let r=0;r<6;r++)for(let c=0;c<5;c++)s+=`<circle cx="${42+c*14+(r%2?4:-2)}" cy="${48+r*16}" r="2.800" fill="#e8b100"/>`;
+ if(germs)s+=[[48,88],[88,82],[66,108],[94,116],[46,126]].map(([x,y])=>`<g transform="translate(${x} ${y})" stroke="#000" stroke-width="2.500" stroke-linecap="round"><path d="M-9 0H9M0-9V9M-6-6L6 6M6-6L-6 6"/><circle r="5" fill="#000"/></g>`).join('');
+ return `<svg viewBox="0 0 140 154" aria-hidden="true">${body}${s}</svg>`};
+$('four').innerHTML=[
+[glass('top',1),'raw (non-pasteurised)','straight from the animal, not heated. it can carry germs, so always boil it first.'],
+[glass('top'),'pasteurised','heated to kill the germs, then cooled fast. most packet milk is this. keep it in the fridge.'],
+[glass(),'homogenised',"the fat is broken into tiny bits, so malai doesn't float on top. smoother, with the same nutrition."],
+[glass('',0,1),'uht (tetra pack)','heated much hotter for a few seconds and sealed. no fridge needed until you open it.']
+].map(([s,h,p])=>`<div>${s}<h3>${h}</h3><p>${p}</p></div>`).join('');
+
+/* ---- which milk for me ---- */
+const T=MILK.types,B=MILK.brands,C=MILK.cities;
+const pouch=(k,t)=>`<span class="pouch p-${k}"><b>${t}</b></span>`;
+const chips=(box,names,go,now)=>{box.innerHTML='';names.forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>go(n);b.setAttribute('aria-pressed',n===now);box.append(b)})};
+const mark=(box,now)=>[...box.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===now));
+const uses={
+'i work out':[['toned','dbl'],'toned or double toned, after your workout',"milk gives you protein and some sugar, and both help you recover. in studies on muscle building, people mostly drank low-fat or fat-free milk after lifting. a big glass, around 500 ml, is what one of the main studies used.",'trying to gain weight? full cream gives you more energy in the same glass.'],
+'i have a desk job':[['toned'],'toned',"you sit most of the day, so you probably don't need all the fat in full cream. toned has about the same protein and calcium with half the fat.","india's guidelines suggest about 300 ml of milk and curd a day for adults."],
+'chai':[['full','std'],'full cream or standardised',"more fat makes chai thick and creamy, and you need less milk to get there.","if you have 3 or 4 cups a day, toned is a fair choice. just let it boil a little longer."],
+'coffee':[['full','toned'],'full cream for creamy, toned for frothy',"fat makes foam soft and silky, which is what you want in a cappuccino or latte. milk with less fat makes more foam, but it's stiffer and drier.",'start with cold milk from the fridge when you froth.'],
+'dahi at home':[['full','std'],'full cream or standardised',"more fat and more milk solids give you thicker, creamier dahi. toned milk sets too, it's just lighter.",'buffalo milk makes the thickest dahi.'],
+'paneer or kheer':[['full','buf'],'full cream or buffalo',"you get more paneer from the same litre, and kheer gets thick faster.","want malai too? pick a packet that doesn't say homogenised."],
+'losing weight':[['dbl','toned'],'double toned or toned',"half a litre of full cream is about 430 calories. half a litre of double toned is about 230, with about the same protein.",'watch the sugar you add. it can cancel out what you saved.'],
+'little kids':[['full'],'full cream, but only after their first birthday',"babies under 1 shouldn't have cow's milk as a drink. from 1 to 2, they need the fat to grow.","too much milk can fill them up and leave less room for food. ask your child's doctor how much is right."],
+'my parents':[['toned'],'toned',"it keeps the protein and calcium, with less fat than full cream.","india's guidelines suggest about 400 ml of milk and curd a day after 60. if they're eating very little, full cream may suit them better. ask their doctor."],
+'milk upsets my tummy':[['toned'],'try lactose-free, or a small glass with food',"it may be lactose, the natural sugar in milk. many people who can't handle a lot are fine with a cup or less. dahi has less of it.","amul and a few others sell lactose-free milk. if it keeps happening, see a doctor. it can be something else."],
+'no fridge':[['toned'],'any uht milk, in a tetra pack',"it stays good outside the fridge until you open it. great for trips, hostels and power cuts.",'once you open it, keep it cold and use it within 2 days. there is more on this in the tetra pack section.']};
+const use=n=>{const [k,h,w,t]=uses[n];mark($('uses'),n);$('use').innerHTML=`<div class="two">${k.map(x=>pouch(x,T[x].n)).join('')}</div><div><h3>${h}</h3><p>${w}</p><p class="why">${t}</p></div>`};
+chips($('uses'),Object.keys(uses),use);use('i work out');
+
+/* ---- a month of milk. fat % and calories per 100 ml ---- */
+let cups=2;const month=[['full cream',6,86],['standardised',4.5,71],['toned',3,58],['double toned',1.5,46],['skimmed',.5,36]];
+const bars=()=>{$('cups').textContent=`${cups} ${cups>1?'glasses':'glass'} a day`;$('bars').innerHTML=month.map(([n,f,c])=>{const g=f*2.5*30*cups;return `<div><span>${n}</span><i style="width:${f/6*cups/4*100}%"></i><span>${Math.round(g/5)} spoons (${g<1000?Math.round(g/10)*10+' g':(g/1000).toFixed(1)+' kg'})</span></div>`}).join('');$('less').disabled=cups<2;$('plus').disabled=cups>3};
+$('less').onclick=()=>{cups=Math.max(1,cups-1);bars()};$('plus').onclick=()=>{cups=Math.min(4,cups+1);bars()};bars();
+
+/* ---- brands by place ---- */
+const block=(b,ms,unsure)=>`<div class="br"><h3>${b}</h3><p>${B[b].by}</p>${ms.length?`<div class="row">${ms.map(([n,k,f])=>`<div>${pouch(k,f||T[k].least)}<strong>${n}</strong>${n.includes(T[k].n)||k==='other'&&f?'':`<em>${T[k].n}</em>`}</div>`).join('')}</div>`:"<p>we know it's sold here, but haven't confirmed its milk types yet. check the packet.</p>"}${unsure?'<p style="margin-top:10px">not every type here may be sold in this state.</p>':''}</div>`;
+const states=Object.keys(INDIA.s).sort();
+$('state').innerHTML=states.map(x=>`<option>${x}</option>`).join('');
+$('type').innerHTML='<option value="">any milk</option>'+Object.entries(T).filter(([k])=>k!=='other').map(([k,t])=>`<option value="${k}">${t.n}</option>`).join('');
+let place={s:'maharashtra',c:'mumbai'};
+/* what we've actually seen of a brand in a state, from its cities. null means we only know the brand is there */
+const seenIn=(b,s)=>{let hit=false;const got=new Set();for(const c in C)if(C[c][0]===s)for(const x of C[c][1]){const [n,o]=x.split(':');if(n===b){hit=true;(o?o.split(','):B[b].m.map(m=>m[0])).forEach(y=>got.add(y))}}return hit?got:null};
+const near=()=>{const {s,c}=place,t=$('type').value;
+ const src=c?C[c][1].map(x=>{const [b,only]=x.split(':');const l=only&&only.split(',');return [b,B[b].m.filter(m=>!l||l.includes(m[0]))]}):Object.keys(B).filter(b=>B[b].in.includes(s)).sort((a,b)=>(B[b].in[0]===s)-(B[a].in[0]===s)||B[b].m.length-B[a].m.length).map(b=>{const g=seenIn(b,s);return [b,g?B[b].m.filter(m=>g.has(m[0])):B[b].m,!g&&B[b].in.length>1&&B[b].m.length>1]});
+ const out=src.map(([b,m,u])=>[b,m.filter(x=>!t||x[1]===t),u]).filter(([b,m])=>!t||m.length);
+ $('state').value=s;mark($('cities'),c);$('where').textContent=c||s;
+ document.querySelectorAll('#map [data-s]').forEach(p=>p.classList.toggle('on',p.dataset.s===s));
+ $('list').innerHTML=out.map(x=>block(...x)).join('')||`<p>we haven't confirmed any ${T[t].n} milk here yet. try "any milk".</p>`;
+ try{localStorage.setItem('milk2',JSON.stringify([s,c,t]))}catch{}};
+$('map').setAttribute('viewBox',`-6 -6 ${INDIA.w+12} ${INDIA.h+12}`);
+$('map').innerHTML=states.map(n=>`<path data-s="${n}" d="${INDIA.s[n]}"><title>${n}</title></path>`).join('');
+/* small places get a bigger spot to tap */
+for(const n of ['chandigarh','delhi','goa','puducherry','lakshadweep','andaman & nicobar','sikkim','tripura','dadra & nagar haveli, daman & diu']){const b=$('map').querySelector(`[data-s="${n}"]`).getBBox();const big=n==='andaman & nicobar'||n==='lakshadweep';const e=document.createElementNS('http://www.w3.org/2000/svg',big?'rect':'circle');
+ if(big){e.setAttribute('x',b.x-16);e.setAttribute('y',b.y-10);e.setAttribute('width',b.width+32);e.setAttribute('height',b.height+20)}else{e.setAttribute('cx',n==='puducherry'?380:b.x+b.width/2);e.setAttribute('cy',n==='puducherry'?934:b.y+b.height/2);e.setAttribute('r',20)}
+ e.setAttribute('class','dot');e.dataset.tap=n;e.style.cursor='pointer';$('map').append(e)}
+$('map').onclick=e=>{const n=e.target.dataset.s||e.target.dataset.tap;if(!n)return;place={s:n,c:''};near();if(innerWidth<761)$('where').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('state').onchange=()=>{place={s:$('state').value,c:''};near()};$('type').onchange=near;
+chips($('cities'),Object.keys(C),n=>{place={s:C[n][0],c:n};near()});
+try{const [s,c,t]=JSON.parse(localStorage.getItem('milk2'));if(INDIA.s[s])place={s,c:C[c]?c:''};if(T[t])$('type').value=t}catch{}
+near();
+
+/* ---- look up a brand ---- */
+const names=Object.keys(B);
+const one=n=>{mark($('all'),n);const m=B[n].m;$('one').innerHTML=block(n,m).replace("sold here, but","sold in "+B[n].in[0]+", but")+`<p>found in ${B[n].in.length>1?B[n].in.slice(0,-1).join(', ')+' and '+B[n].in.at(-1):B[n].in[0]}.</p>`};
+let nowB='amul',open=false;const showAll=()=>{const q=$('find').value.trim().toLowerCase().replace(/’/g,"'");const hit=names.filter(n=>n.includes(q)||n.replace(/'/g,'').includes(q));chips($('all'),q||open?hit:hit.slice(0,12),n=>{nowB=n;one(n);const y=$('one').getBoundingClientRect();if(y.top>innerHeight-200)$('one').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},nowB);if(!q){const b=document.createElement('button');b.type='button';b.id='more-b';b.textContent=open?'show fewer':`show all ${names.length} brands`;b.onclick=()=>{open=!open;showAll()};$('all').append(b)}if(q&&hit.length){nowB=hit[0];mark($('all'),nowB)}if(!hit.length){$('one').innerHTML="<p style='margin-top:20px'>we don't have that one yet. try another spelling.</p>"}else one(nowB)};
+$('find').oninput=showAll;showAll();
+
+/* ---- long life milk ---- */
+const col={full:'#d9620f',std:'#1c9a1f',toned:'#0b78ad',dbl:'#c9c200',skim:'#c0066a',cow:'#8a4c24',buf:'#2b2b33',other:'#777'};
+const box=(k,t)=>`<svg class="box" viewBox="0 0 104 176" aria-hidden="true"><path d="M8 34h66v136H8z" fill="#fff"/><path d="M74 34l22-14v134l-22 16z" fill="#d5d9e6"/><path d="M8 34l22-14h66L74 34z" fill="#eef0f7"/><path d="M8 74h66v52H8z" fill="${col[k]}"/><path d="M74 74l22-15v52l-22 15z" fill="${col[k]}" opacity=".75"/><circle cx="64" cy="27" r="5" fill="${col[k]}"/><text x="41" y="106" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="700" font-size="${t.length>9?13:18}" fill="${k==='dbl'?'#000':'#fff'}">${t}</text></svg>`;
+$('boxes').innerHTML=Object.entries(MILK.tetra).map(([b,ms])=>`<div class="br"><h3>${b}</h3><div class="row">${ms.map(([n,k,f,x])=>`<div>${/pouch/.test(x)?pouch(k,f):box(k,k==='skim'?'&lt;0.5%':f||T[k].least)}<strong>${n}</strong>${n.includes(T[k].n)?'':`<em>${T[k].n}</em>`}${x?`<em style="display:block">${x}</em>`:''}</div>`).join('')}</div></div>`).join('');
+
+/* ---- home tests ---- */
+const ln='fill="none" stroke="var(--link)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
+$('tests').innerHTML=[
+[`<path d="M16 108L204 48V108Z" ${ln}/><path d="M58 88L128 65" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" opacity=".25"/><circle cx="54" cy="84" r="12" fill="#fff" stroke="var(--ink)" stroke-width="3"/>`,'is there extra water?','put a drop of milk on a smooth, tilted surface.','good: it moves slowly and leaves a white trail. bad: it runs off fast and leaves no mark.'],
+[`<path d="M80 14h60M86 14v84a14 14 0 0 0 14 14h20a14 14 0 0 0 14-14V14" ${ln}/><g fill="#fff" stroke="var(--ink)" stroke-width="2.5"><circle cx="99" cy="46" r="9"/><circle cx="117" cy="42" r="8"/><circle cx="108" cy="58" r="8"/><circle cx="123" cy="56" r="7"/><circle cx="97" cy="63" r="6"/></g><path d="M52 40q-10 20 0 40M168 40q10 20 0 40" ${ln}/>`,'is there soap in it?','take 2 spoons of milk and the same amount of water. shake it hard.','good: a very thin layer of foam. bad: thick lather, like soap.'],
+[`<path d="M50 60h120a60 54 0 0 1-120 0Z" ${ln}/><path d="M58 72h104a52 40 0 0 1-104 0Z" fill="#0026f5"/><path d="M110 8q12 16 12 24a12 12 0 0 1-24 0q0-8 12-24Z" fill="#8a4b1c"/>`,'is there starch in it?','boil a spoon of milk with 2 spoons of water. let it cool. add 2 or 3 drops of iodine from a chemist.','good: no blue. bad: it turns blue.']
+].map(([p,h,a,b])=>`<div><svg viewBox="0 0 220 120" aria-hidden="true">${p}</svg><h3>${h}</h3><p>${a}</p><p class="soft">${b}</p></div>`).join('');
+
+/* ---- true or false ---- */
+const quiz=[["thicker milk is purer milk.",0,"thick just means more fat. and sometimes starch is added to make thin milk look thick."],
+["skimmed milk still has protein.",1,"only the fat is taken out. the protein and calcium stay."],
+["homogenised milk has chemicals added to it.",0,"it's only pushed through tiny holes so the fat breaks into small bits. nothing is added."],
+["buffalo milk has more fat than cow milk.",1,"at least 5% by law, against 3.2% for cow milk."],
+["tetra pack milk lasts long because of preservatives.",0,"it lasts because it's heated very hot and sealed in a clean pack, so germs can't get in."],
+["boiling can save milk that's gone bad.",0,"boiling won't make spoiled milk safe. if it smells sour or splits, don't drink it."],
+["raw milk straight from the farm is the healthiest.",0,"it can carry germs that make you really sick. pasteurised milk has the same nutrition without that risk."],
+["lots of malai on top means the milk is better.",0,"it mostly means the milk has more fat, or it wasn't homogenised."]];
+let qi=0,score=0;
+const btn=(t,f,id)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(id)b.id=id;b.onclick=f;$('btns').append(b);return b};
+const ask=()=>{$('q').textContent=quiz[qi][0];$('say').textContent=`question ${qi+1} of ${quiz.length}`;$('btns').innerHTML='';btn('true',()=>ans(1));btn('false',()=>ans(0))};
+const ans=a=>{const [,t,w]=quiz[qi];if(a===t)score++;$('say').textContent=`${a===t?'yes!':'not quite.'} it's ${t?'true':'false'}. ${w}`;$('btns').innerHTML='';btn(qi<quiz.length-1?'next one':'see my score',()=>{qi++;qi<quiz.length?ask():end()},'next').focus()};
+const end=()=>{$('q').textContent=`you got ${score} out of ${quiz.length}.`;$('say').textContent=score>6?'you know your milk. go help someone at the shop.':"now you know more than most people standing at the milk counter.";$('btns').innerHTML='';btn('play again',()=>{qi=score=0;ask()},'next').focus()};
+ask();
+}
+</script></body></html>
