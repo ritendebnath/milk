@@ -82,6 +82,25 @@ section{scroll-margin-top:48px}
 .br{border-top:2px solid var(--ink);padding:16px 0 24px;margin-top:16px}.br>p{color:var(--soft)}
 .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:18px 14px;margin-top:14px}
 .row div{font-size:16px;line-height:1.25}.row .pouch{margin-bottom:6px}.row strong{display:block;font-weight:600}.row em{font-style:normal;color:var(--soft)}
+
+/* Photorealistic illustrative product catalogue: the shared pouch image is
+   colour-coded by milk type, while text comes directly from milk-data.js. */
+.row.catalog-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:24px 16px;align-items:start}
+#list .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#one .catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.catalog-grid .variant{overflow-wrap:anywhere}
+.catalog-grid .variant strong{font-size:17px;line-height:1.25}
+.catalog-grid .variant em{display:block;margin-top:3px;font-size:14px}
+.catalog-pack{position:relative;display:block;container-type:inline-size;isolation:isolate;width:100%;aspect-ratio:720/677;margin:0 0 10px;max-width:280px;line-height:1;color:var(--accent)}
+.catalog-pack img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:var(--pack-filter);pointer-events:none}
+.catalog-pack .pack-brand,.catalog-pack .pack-name,.catalog-pack .pack-type,.catalog-pack .pack-fat{position:absolute;left:10%;right:10%;display:grid;place-items:center;text-align:center;overflow-wrap:normal}
+.catalog-pack .pack-brand{top:14%;height:19%;font:900 var(--brand-size)/1.02 "Baloo 2",sans-serif;color:var(--brand-ink)}
+.catalog-pack .pack-name{top:32%;height:24%;font:italic 900 var(--variant-size)/.98 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+.catalog-pack .pack-type{top:59%;height:9%;font:800 5.5cqw/1.05 "Baloo 2",sans-serif;text-transform:uppercase;letter-spacing:.025em}
+.catalog-pack .pack-fat{top:82%;height:11%;left:13%;right:13%;color:#fff;text-shadow:0 1px 3px #0005;font:800 var(--fat-size)/1 "Baloo 2",sans-serif}
+#boxes .catalog-pack{max-width:150px}
+@media(max-width:1000px){#one .catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){#one .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}#list .catalog-grid{gap:20px 12px}.catalog-grid .variant strong{font-size:14px}.catalog-grid .variant em{font-size:12px}}
 .find{max-width:420px;margin-top:20px}
 .all{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .blue .br{border-color:#fff}.blue .check li{border-color:#fff8}#boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:12px}.blue .row em{color:#dfe4ff}
@@ -188,7 +207,7 @@ nav a{font-size:13px}
 
 <section id="near">
 <h2>milk near you</h2>
-<p class="lead">tap your state on the map, or pick a city.</p>
+<p class="lead">tap your state on the map, or pick a city. packet designs are illustrative; check the real label before buying.</p>
 <div class="near"><div class="map"><svg id="map" role="group" aria-label="map of india"></svg><small>map: <a href="https://www.openstreetmap.org/copyright">© openstreetmap contributors</a>. for finding milk only, not an official map.</small></div>
 <div><div class="ctl"><label>state <select id="state"></select></label><label>type of milk <select id="type"></select></label></div>
 <div class="chips" id="cities" role="group" aria-label="cities"></div>
@@ -201,7 +220,7 @@ nav a{font-size:13px}
 <input class="find" id="find" type="search" placeholder="type a brand, like amul" aria-label="search for a brand" autocomplete="off">
 <div class="chips all" id="all"></div>
 <div id="one" aria-live="polite"></div>
-<p class="note" style="color:#c4c4c4">the pouches are illustrations, not real packets. we use one colour for each type of milk, so real packets will look different. the number is the fat. a plus sign, like "3%+", means we couldn't confirm the brand's own number, so it's the least that type must have by law. the city lists combine grocery app checks on 27 december 2026 with published brand and retailer availability. they are not live stock checks. this isn't every brand in india, and shops change what they stock. check the packet.</p>
+<p class="note" style="color:#c4c4c4">these are realistic pouch mockups, not official packaging or logos. colours indicate milk type, not necessarily the real packet colour or format. fat comes from the milk data; a plus sign, like "3%+", indicates a category minimum, not a confirmed brand value. if the fat is unknown, check the packet. the city lists combine grocery app checks on 27 december 2026 with published brand and retailer availability. they are not live stock checks. this isn't every brand in india, and shops change what they stock. check the packet.</p>
 </section>
 
 <section class="blue" id="tetra">
@@ -326,8 +345,37 @@ let cups=2;const month=[['full cream',6,86],['standardised',4.5,71],['toned',3,5
 const bars=()=>{$('cups').textContent=`${cups} ${cups>1?'glasses':'glass'} a day`;$('bars').innerHTML=month.map(([n,f,c])=>{const g=f*2.5*30*cups;return `<div><span>${n}</span><i style="width:${f/6*cups/4*100}%"></i><span>${Math.round(g/5)} spoons (${g<1000?Math.round(g/10)*10+' g':(g/1000).toFixed(1)+' kg'})</span></div>`}).join('');$('less').disabled=cups<2;$('plus').disabled=cups>3};
 $('less').onclick=()=>{cups=Math.max(1,cups-1);bars()};$('plus').onclick=()=>{cups=Math.min(4,cups+1);bars()};bars();
 
+/* ---- branded catalogue artwork ---- */
+const packPalette={
+ full:['#bd192d','hue-rotate(132deg) saturate(1.18)'],
+ std:['#096a35','hue-rotate(280deg) saturate(1.2)'],
+ toned:['#075a9e','hue-rotate(-8deg) saturate(.85)'],
+ dbl:['#08789a','hue-rotate(-34deg) saturate(.9) brightness(1.13)'],
+ skim:['#ae246d','hue-rotate(97deg) saturate(.8)'],
+ cow:['#8c5c0c','hue-rotate(180deg) saturate(1.25) brightness(1.25)'],
+ buf:['#652780','hue-rotate(55deg) saturate(.82)'],
+ other:['#4a5562','grayscale(1)']
+};
+const escapePack=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c]));
+const packTitle=s=>s.replace(/(^|[ \(\-])[a-z]/g,c=>c.toUpperCase()).replace(/\b(Hf|Dms|Uht|Fcm)\b/g,c=>c.toUpperCase());
+const packFat=(k,f)=>f||T[k].least;
+const packType=k=>k==='other'?'':T[k].n+' milk';
+const catalogPouch=(b,n,k,f)=>{
+ const [ink,filter]=packPalette[k]||packPalette.other;
+ const brand=packTitle(b),name=packTitle(n),fat=packFat(k,f);
+ const bs=brand.length>25?6.4:brand.length>17?7.6:brand.length>11?9:brand.length>7?11:15;
+ const vs=name.length>28?7.3:name.length>20?9.3:name.length>14?10.5:name.length>10?12.5:name.length>7?14.5:18;
+ const type=packType(k);
+ return `<span class="catalog-pack" aria-hidden="true" style="--accent:${ink};--brand-ink:${b==='amul'?'#cf0925':'#23282e'};--pack-filter:${filter};--brand-size:${bs}cqw;--variant-size:${vs}cqw;--fat-size:${fat.length>7?5.9:fat.length>4?6.6:7.5}cqw"><img src="catalog-pouch.webp" alt="" width="720" height="677" loading="lazy" decoding="async"><span class="pack-brand">${escapePack(brand)}</span><span class="pack-name">${escapePack(name)}</span><span class="pack-type">${escapePack(type)}</span><span class="pack-fat">${fat==='?'?'CHECK PACKET':escapePack(fat)+' MILK FAT'}</span></span>`;
+};
+const variantCard=(b,[n,k,f])=>{
+ const fat=packFat(k,f),type=packType(k);
+ const detail=[type,fat==='?'?'Check packet':fat+' fat'].filter(Boolean).join(' · ');
+ return `<div class="variant">${catalogPouch(b,n,k,f)}<strong>${escapePack(n)}</strong><em>${escapePack(detail)}</em></div>`;
+};
+
 /* ---- brands by place ---- */
-const block=(b,ms,unsure)=>`<div class="br"><h3>${b}</h3><p>${B[b].by}</p>${ms.length?`<div class="row">${ms.map(([n,k,f])=>`<div>${pouch(k,f||T[k].least)}<strong>${n}</strong>${n.includes(T[k].n)||k==='other'&&f?'':`<em>${T[k].n}</em>`}</div>`).join('')}</div>`:"<p>we know it's sold here, but haven't confirmed its milk types yet. check the packet.</p>"}${unsure?'<p style="margin-top:10px">not every type here may be sold in this state.</p>':''}</div>`;
+const block=(b,ms,unsure)=>`<div class="br"><h3>${b}</h3><p>${B[b].by}</p>${ms.length?`<div class="row catalog-grid">${ms.map(m=>variantCard(b,m)).join('')}</div>`:"<p>we know it's sold here, but haven't confirmed its milk types yet. check the packet.</p>"}${unsure?'<p style="margin-top:10px">not every type here may be sold in this state.</p>':''}</div>`;
 const states=Object.keys(INDIA.s).sort();
 $('state').innerHTML=states.map(x=>`<option>${x}</option>`).join('');
 $('type').innerHTML='<option value="">any milk</option>'+Object.entries(T).filter(([k])=>k!=='other').map(([k,t])=>`<option value="${k}">${t.n}</option>`).join('');
@@ -362,7 +410,7 @@ $('find').oninput=showAll;showAll();
 /* ---- long life milk ---- */
 const col={full:'#d9620f',std:'#1c9a1f',toned:'#0b78ad',dbl:'#c9c200',skim:'#c0066a',cow:'#8a4c24',buf:'#2b2b33',other:'#777'};
 const box=(k,t)=>`<svg class="box" viewBox="0 0 104 176" aria-hidden="true"><path d="M8 34h66v136H8z" fill="#fff"/><path d="M74 34l22-14v134l-22 16z" fill="#d5d9e6"/><path d="M8 34l22-14h66L74 34z" fill="#eef0f7"/><path d="M8 74h66v52H8z" fill="${col[k]}"/><path d="M74 74l22-15v52l-22 15z" fill="${col[k]}" opacity=".75"/><circle cx="64" cy="27" r="5" fill="${col[k]}"/><text x="41" y="106" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="700" font-size="${t.length>9?13:18}" fill="${k==='dbl'?'#000':'#fff'}">${t}</text></svg>`;
-$('boxes').innerHTML=Object.entries(MILK.tetra).map(([b,ms])=>`<div class="br"><h3>${b}</h3><div class="row">${ms.map(([n,k,f,x])=>`<div>${/pouch/.test(x)?pouch(k,f):box(k,k==='skim'?'&lt;0.5%':f||T[k].least)}<strong>${n}</strong>${n.includes(T[k].n)?'':`<em>${T[k].n}</em>`}${x?`<em style="display:block">${x}</em>`:''}</div>`).join('')}</div></div>`).join('');
+$('boxes').innerHTML=Object.entries(MILK.tetra).map(([b,ms])=>`<div class="br"><h3>${b}</h3><div class="row">${ms.map(([n,k,f,x])=>`<div>${/pouch/.test(x)?catalogPouch(b,n,k,f):box(k,k==='skim'?'&lt;0.5%':f||T[k].least)}<strong>${n}</strong>${n.includes(T[k].n)?'':`<em>${T[k].n}</em>`}${x?`<em style="display:block">${x}</em>`:''}</div>`).join('')}</div></div>`).join('');
 
 /* ---- home tests ---- */
 const ln='fill="none" stroke="var(--link)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
@@ -389,3 +437,4 @@ const end=()=>{$('q').textContent=`you got ${score} out of ${quiz.length}.`;$('s
 ask();
 }
 </script></body></html>
+
