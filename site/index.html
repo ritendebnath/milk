@@ -85,22 +85,19 @@ section{scroll-margin-top:48px}
 
 /* Photorealistic illustrative product catalogue: the shared pouch image is
    colour-coded by milk type, while text comes directly from milk-data.js. */
-.row.catalog-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:24px 16px;align-items:start}
-#list .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-#one .catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.row.catalog-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,102px),1fr));gap:16px 12px;align-items:start;margin-top:12px}
 .catalog-grid .variant{overflow-wrap:anywhere}
-.catalog-grid .variant strong{font-size:17px;line-height:1.25}
-.catalog-grid .variant em{display:block;margin-top:3px;font-size:14px}
-.catalog-pack{position:relative;display:block;container-type:inline-size;isolation:isolate;width:100%;aspect-ratio:720/677;margin:0 0 10px;max-width:280px;line-height:1;color:var(--accent)}
+.catalog-grid .variant strong{font-size:14px;line-height:1.25}
+.catalog-grid .variant em{display:block;margin-top:2px;font-size:12px;line-height:1.25}
+.catalog-pack{position:relative;display:block;container-type:inline-size;isolation:isolate;width:100%;aspect-ratio:720/677;margin:0 0 5px;max-width:112px;line-height:1;color:var(--accent)}
 .catalog-pack img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:var(--pack-filter);pointer-events:none}
 .catalog-pack .pack-brand,.catalog-pack .pack-name,.catalog-pack .pack-type,.catalog-pack .pack-fat{position:absolute;left:10%;right:10%;display:grid;place-items:center;text-align:center;overflow-wrap:normal}
 .catalog-pack .pack-brand{top:14%;height:19%;font:900 var(--brand-size)/1.02 "Baloo 2",sans-serif;color:var(--brand-ink)}
 .catalog-pack .pack-name{top:32%;height:24%;font:italic 900 var(--variant-size)/.98 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
 .catalog-pack .pack-type{top:59%;height:9%;font:800 5.5cqw/1.05 "Baloo 2",sans-serif;text-transform:uppercase;letter-spacing:.025em}
 .catalog-pack .pack-fat{top:82%;height:11%;left:13%;right:13%;color:#fff;text-shadow:0 1px 3px #0005;font:800 var(--fat-size)/1 "Baloo 2",sans-serif}
-#boxes .catalog-pack{max-width:150px}
-@media(max-width:1000px){#one .catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:640px){#one .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}#list .catalog-grid{gap:20px 12px}.catalog-grid .variant strong{font-size:14px}.catalog-grid .variant em{font-size:12px}}
+#boxes .catalog-pack{max-width:104px}
+@media(max-width:640px){.row.catalog-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,86px),1fr));gap:14px 10px}.catalog-pack{max-width:104px}.catalog-grid .variant strong{font-size:13px}.catalog-grid .variant em{font-size:12px}}
 .find{max-width:420px;margin-top:20px}
 .all{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .blue .br{border-color:#fff}.blue .check li{border-color:#fff8}#boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:12px}.blue .row em{color:#dfe4ff}
