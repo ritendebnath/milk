@@ -201,7 +201,7 @@ nav a{font-size:13px}
 <input class="find" id="find" type="search" placeholder="type a brand, like amul" aria-label="search for a brand" autocomplete="off">
 <div class="chips all" id="all"></div>
 <div id="one" aria-live="polite"></div>
-<p class="note" style="color:#c4c4c4">the pouches are illustrations, not real packets. we use one colour for each type of milk, so real packets will look different. the number is the fat. a plus sign, like "3%+", means we couldn't confirm the brand's own number, so it's the least that type must have by law. the city lists were checked on a grocery app on 27 december 2026. this isn't every brand in india, and shops change what they stock. check the packet.</p>
+<p class="note" style="color:#c4c4c4">the pouches are illustrations, not real packets. we use one colour for each type of milk, so real packets will look different. the number is the fat. a plus sign, like "3%+", means we couldn't confirm the brand's own number, so it's the least that type must have by law. the city lists combine grocery app checks on 27 december 2026 with published brand and retailer availability. they are not live stock checks. this isn't every brand in india, and shops change what they stock. check the packet.</p>
 </section>
 
 <section class="blue" id="tetra">
@@ -355,8 +355,8 @@ near();
 
 /* ---- look up a brand ---- */
 const names=Object.keys(B);
-const one=n=>{mark($('all'),n);const m=B[n].m;$('one').innerHTML=block(n,m).replace("sold here, but","sold in "+B[n].in[0]+", but")+`<p>found in ${B[n].in.length>1?B[n].in.slice(0,-1).join(', ')+' and '+B[n].in.at(-1):B[n].in[0]}.</p>`};
-let nowB='amul',open=false;const showAll=()=>{const q=$('find').value.trim().toLowerCase().replace(/’/g,"'");const hit=names.filter(n=>n.includes(q)||n.replace(/'/g,'').includes(q));chips($('all'),q||open?hit:hit.slice(0,12),n=>{nowB=n;one(n);const y=$('one').getBoundingClientRect();if(y.top>innerHeight-200)$('one').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},nowB);if(!q){const b=document.createElement('button');b.type='button';b.id='more-b';b.textContent=open?'show fewer':`show all ${names.length} brands`;b.onclick=()=>{open=!open;showAll()};$('all').append(b)}if(q&&hit.length){nowB=hit[0];mark($('all'),nowB)}if(!hit.length){$('one').innerHTML="<p style='margin-top:20px'>we don't have that one yet. try another spelling.</p>"}else one(nowB)};
+const one=n=>{mark($('all'),n);const m=B[n].m;$('one').innerHTML=block(n,m).replace("sold here, but","sold in "+B[n].in[0]+", but")+`<p>found in ${B[n].in.length>1?B[n].in.slice(0,-1).join(', ')+' and '+B[n].in.at(-1):B[n].in[0]}.</p>${B[n].src?.length?`<p class="note">sources: ${B[n].src.map((url,i)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${B[n].src.length===1?'source':`source ${i+1}`}</a>`).join(' · ')}</p>`:''}`};
+let nowB='amul',open=false;const showAll=()=>{const q=$('find').value.trim().toLowerCase().replace(/’/g,"'");const hit=names.filter(n=>[n,...(B[n].aka||[])].some(x=>x.includes(q)||x.replace(/'/g,'').includes(q)));chips($('all'),q||open?hit:hit.slice(0,12),n=>{nowB=n;one(n);const y=$('one').getBoundingClientRect();if(y.top>innerHeight-200)$('one').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},nowB);if(!q){const b=document.createElement('button');b.type='button';b.id='more-b';b.textContent=open?'show fewer':`show all ${names.length} brands`;b.onclick=()=>{open=!open;showAll()};$('all').append(b)}if(q&&hit.length){nowB=hit[0];mark($('all'),nowB)}if(!hit.length){$('one').innerHTML="<p style='margin-top:20px'>we don't have that one yet. try another spelling.</p>"}else one(nowB)};
 $('find').oninput=showAll;showAll();
 
 /* ---- long life milk ---- */
