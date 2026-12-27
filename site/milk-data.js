@@ -30,7 +30,7 @@ brands:{
 'warana':{by:'co-op from maharashtra',in:['maharashtra'],m:[['full cream','full'],['standard','std'],['cow milk','cow']]},
 'gowardhan':{by:'private dairy from maharashtra',in:['maharashtra'],m:[['fresh','toned'],['fit & lite','dbl'],['gold cow milk','cow']]},
 'vikas':{by:'jalgaon farmer co-op',in:['maharashtra'],m:[['gold','full'],['shakti','std'],['taaza','toned']]},
-'country delight':{by:'private brand, sold mostly online',in:['delhi','maharashtra','gujarat','rajasthan','west bengal','telangana'],m:[['cow milk','cow'],['buffalo milk','buf']]},
+'country delight':{by:'private brand from gurugram, sold mostly through its app',note:'its cow and buffalo milk is non-homogenised. not every type may be sold in every city, so check the app.',in:['delhi','haryana','uttar pradesh','chandigarh','rajasthan','maharashtra','gujarat','karnataka','tamil nadu','telangana','andhra pradesh','west bengal'],m:[['cow milk','cow'],['buffalo milk','buf'],['creamy cow milk','cow'],['a2 cow milk','cow'],['high protein cow milk','other'],['high protein buffalo milk','other'],['low fat cow milk','other'],['low malai buffalo milk','other']]},
 'hatsun':{by:'private dairy, same company as arokya',in:['tamil nadu'],m:[['toned cow milk','cow']]},
 'pride of cows':{by:'private farm brand, sold in bottles',in:['maharashtra'],m:[['cow milk','cow']]},
 'humpy a2':{by:'private farm brand',in:['maharashtra'],m:[['a2 cow milk','cow']]},
@@ -122,15 +122,15 @@ brands:{
 /* city: [state, brands]. a brand can be followed by the only milks we saw there.
    grocery app checks on 27 december 2026 and published brand/retailer market availability; not live stock */
 cities:{
-mumbai:['maharashtra',['amul:gold,taaza,slim n trim,cow milk,buffalo milk,a2 gir cow','gokul','mother dairy:full cream,ultra,toned (packet or token),cow milk','mahanand','pride of cows','country delight:cow milk']],
-delhi:['delhi',['mother dairy:full cream,standardised,toned (packet or token),live lite,cow milk,buffalo milk','amul:gold,diamond,taaza,slim n trim,cow milk,buffalo milk,a2 gir cow','verka','country delight:cow milk',"dms","ananda","prayag","doodhvale farms"]],
-bengaluru:['karnataka',['nandini','amul:gold,taaza,buffalo milk','akshayakalpa','arokya:full cream,standardised,toned','heritage:full cream,toned',"sid's farm:cow milk",'thirumala:full cream',"farmmoo"]],
-hyderabad:['telangana',['vijaya (telangana)',"sid's farm",'heritage:full cream,standardised,toned,double toned,cow milk,sampurna a2 buffalo','amul:gold,taaza,slim n trim,buffalo milk','godrej jersey','arokya','dodla','thirumala','country delight:buffalo milk',"masqati"]],
+mumbai:['maharashtra',['amul:gold,taaza,slim n trim,cow milk,buffalo milk,a2 gir cow','gokul','mother dairy:full cream,ultra,toned (packet or token),cow milk','mahanand','pride of cows','country delight']],
+delhi:['delhi',['mother dairy:full cream,standardised,toned (packet or token),live lite,cow milk,buffalo milk','amul:gold,diamond,taaza,slim n trim,cow milk,buffalo milk,a2 gir cow','verka','country delight',"dms","ananda","prayag","doodhvale farms"]],
+bengaluru:['karnataka',['nandini','amul:gold,taaza,buffalo milk','akshayakalpa','arokya:full cream,standardised,toned','heritage:full cream,toned',"sid's farm:cow milk",'thirumala:full cream',"farmmoo",'country delight']],
+hyderabad:['telangana',['vijaya (telangana)',"sid's farm",'heritage:full cream,standardised,toned,double toned,cow milk,sampurna a2 buffalo','amul:gold,taaza,slim n trim,buffalo milk','godrej jersey','arokya','dodla','thirumala','country delight',"masqati"]],
 ahmedabad:['gujarat',['amul:gold,shakti,t-special,taaza,slim n trim,cow milk,buffalo milk,a2 gir cow','country delight']],
-chennai:['tamil nadu',['aavin','arokya','amul:gold special,taaza','hatsun','heritage:gold,toned','akshayakalpa:organic cow milk,amrutha a2 cow milk','thirumala:standardised,toned',"uzhavarbumi"]],
+chennai:['tamil nadu',['aavin','arokya','amul:gold special,taaza','hatsun','heritage:gold,toned','akshayakalpa:organic cow milk,amrutha a2 cow milk','thirumala:standardised,toned',"uzhavarbumi",'country delight']],
 kolkata:['west bengal',['amul:gold,shakti,taaza,slim n trim,cow milk','keventer metro','red cow','banglar dairy','joi farm','country delight',"milky moo"]],
-surat:['gujarat',['amul:gold,shakti,taaza,slim n trim,buffalo milk','sumul:sumul cow milk']],
-pune:['maharashtra',['chitale','katraj','gokul:full cream classic,satvik cow milk','amul:gold,taaza,slim n trim,cow milk,buffalo milk','pride of cows','humpy a2',"sid's farm",'country delight:cow milk',"mr. milk"]],
+surat:['gujarat',['amul:gold,shakti,taaza,slim n trim,buffalo milk','sumul:sumul cow milk','country delight']],
+pune:['maharashtra',['chitale','katraj','gokul:full cream classic,satvik cow milk','amul:gold,taaza,slim n trim,cow milk,buffalo milk','pride of cows','humpy a2',"sid's farm",'country delight',"mr. milk"]],
 jaipur:['rajasthan',['saras','amul:gold,taaza,slim n trim,cow milk,buffalo milk','country delight']]},
 /* long life milk, in tetra packs or thick pouches. [name, type, fat the brand states, note] */
 tetra:{

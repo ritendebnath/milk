@@ -397,7 +397,7 @@ const variantCard=(b,[n,k,f])=>{
 };
 
 /* ---- brands by place ---- */
-const block=(b,ms,unsure)=>`<div class="br"><h3>${b}</h3><p>${B[b].by}</p>${ms.length?`<div class="row catalog-grid">${ms.map(m=>variantCard(b,m)).join('')}</div>`:"<p>we know it's sold here, but haven't confirmed its milk types yet. check the packet.</p>"}${unsure?'<p style="margin-top:10px">not every type here may be sold in this state.</p>':''}</div>`;
+const block=(b,ms,unsure)=>`<div class="br"><h3>${b}</h3><p>${B[b].by}</p>${ms.length?`<div class="row catalog-grid">${ms.map(m=>variantCard(b,m)).join('')}</div>`:"<p>we know it's sold here, but haven't confirmed its milk types yet. check the packet.</p>"}${B[b].note?`<p style="margin-top:10px">${B[b].note}</p>`:unsure?'<p style="margin-top:10px">not every type here may be sold in this state.</p>':''}</div>`;
 const states=Object.keys(INDIA.s).sort();
 $('state').innerHTML=states.map(x=>`<option>${x}</option>`).join('');
 $('type').innerHTML='<option value="">any milk</option>'+Object.entries(T).filter(([k])=>k!=='other').map(([k,t])=>`<option value="${k}">${t.n}</option>`).join('');
