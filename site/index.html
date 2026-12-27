@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>What does your milk packet mean?</title>
-<meta name="claude:search" content="A simple guide to packet milk in India. Tap a milk type to see its fat, learn what pasteurised, homogenised, raw and UHT mean, get a pick for gym, office, chai or kids, tap a map of India to see brands state by state, look up a brand, learn home purity tests and play a true or false game. Blue, black and white with milk pouches.">
+<meta name="claude:search" content="A simple guide to packet milk in India. Tap a milk type to see its fat, learn what pasteurised, homogenised, non-homogenised, raw, UHT, fortified, A2 and organic mean, get a pick for gym, office, chai or kids, tap a map of India to see brands state by state, look up a brand, learn home purity tests and play a true or false game. Blue, black and white with milk pouches.">
 <meta name="description" content="toned, pasteurised, homogenised. what the words on your milk packet mean, in simple words, which one to buy, how to check it, and the brands in every state of india.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icon.svg">
@@ -35,7 +35,7 @@ a{color:var(--link)}
 .packet figcaption{text-align:center;font-size:16px;margin-top:8px}
 .drop{fill:var(--fat);transition:opacity .25s}.drop.off{opacity:0}
 
-.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:40px}
+.four{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin-top:40px}
 .four svg{width:100%;max-width:150px;display:block;margin-bottom:14px}
 .four p{color:var(--soft);margin-top:6px}
 
@@ -128,7 +128,7 @@ section{padding-block:52px}
 .top p{font-size:18px}.packet{max-width:190px;margin-top:20px}
 .packet figcaption{width:290px;margin-left:-50px}
 .pick{margin:22px 0;gap:8px}.pick button{padding:4px 13px;font-size:17px}
-.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}.four svg{max-width:120px}.four h3{font-size:21px}
+.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}.four div:nth-child(3){order:1}.four div:nth-child(6){order:2}.four svg{max-width:120px}.four h3{font-size:21px}
 .read ul{grid-template-columns:minmax(0,1fr)}
 nav a{padding:12px 9px;font-size:16px}
 .pickme{grid-template-columns:minmax(0,1fr);gap:20px}.pickme .pouch{width:104px}
@@ -178,8 +178,31 @@ nav a{font-size:13px}
 <nav aria-label="sections"><a href="#words">pasteurised?</a><a href="#pick-mine">which one for me</a><a href="#near">india map</a><a href="#brands">brands</a><a href="#tetra">tetra pack</a><a href="#local">local dairy</a><a href="#purity">is it pure?</a><a href="#game">true or false</a><a href="#more">more</a></nav>
 <section id="words">
 <h2>the other words on the packet</h2>
-<p class="lead">these have nothing to do with fat. they tell you what was done to the milk before it reached you.</p>
+<p class="lead">these have nothing to do with how much fat there is. they tell you what was done to the milk before it reached you.</p>
 <div class="four" id="four"></div>
+<h3 class="sub">what was added, taken out or changed</h3>
+<ul class="check">
+<li><b>fortified, or a +f logo</b>vitamins a and d were added. you'll see it a lot on toned milk, because some of these vitamins go away with the fat.</li>
+<li><b>lactose free</b>almost all the natural milk sugar is gone. easier on your tummy if normal milk upsets it. "low lactose" has a little left.</li>
+<li><b>high protein</b>it has more protein than normal milk, which has about 3 g in 100 ml. check the number on the back before you pay extra.</li>
+<li><b>recombined or reconstituted</b>made by mixing milk powder with water, and sometimes milk fat. it's allowed, but it isn't straight fresh milk.</li>
+<li><b>snf</b>short for "solids not fat". it's everything good in milk except the fat and water: protein, milk sugar, calcium and other minerals.</li>
+<li><b>esl, or extended shelf life</b>heated a bit more than normal packet milk, so it lasts longer. it still needs the fridge.</li>
+</ul>
+<h3 class="sub">where the milk came from</h3>
+<ul class="check">
+<li><b>cow, buffalo or mixed</b>which animal it's from. mixed milk is a blend, like cow and buffalo together.</li>
+<li><b>desi cow or gir cow</b>milk from indian cow breeds. gir is one of them, from gujarat. it's often sold as a2 milk.</li>
+<li><b>a2</b>milk with one kind of protein, called a2. it usually costs more, but it isn't proven to be healthier.</li>
+<li><b>organic</b>the farm followed organic rules for the animals and their feed. look for the green jaivik bharat logo. without it, "organic" is just a word.</li>
+</ul>
+<h3 class="sub">words that sound nice but don't tell you much</h3>
+<ul class="check">
+<li><b>farm fresh, pure, natural</b>these are selling words. they don't tell you the fat, or how the milk was treated.</li>
+<li><b>no preservatives</b>plain packet milk isn't supposed to have any. so it's nice to know, but not special.</li>
+<li><b>gold, taaza, slim, diet, special</b>these are names each brand picks. one brand's gold can be another brand's toned. check the type and the fat.</li>
+<li><b>tea special</b>milk sold for making chai. the fat can be different for every brand, so check it.</li>
+</ul>
 </section>
 
 <section class="read">
@@ -275,7 +298,7 @@ nav a{font-size:13px}
 </main>
 <footer>
 <p>made by <a href="https://ritendn.com">@ritendn</a>, because i was confused at the shop too.</p>
-<p>the milk types and minimum fat come from <a href="https://fssai.gov.in/upload/uploadfiles/files/2_%20Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf">fssai</a>. raw milk safety from the <a href="https://cdc.gov/food-safety/foods/raw-milk.html">cdc</a>. a2 from <a href="https://mail.fssai.gov.in/upload/uploadfiles/files/FAQs_Get_Food_Fact_Right_Milk_06_05_2019.pdf">fssai's milk faq</a>. boiling from <a href="https://www.theweek.in/news/health/2025/12/05/fact-check-should-you-stop-boiling-packaged-milk.amp.html">the week</a> and <a href="https://consumeraffairs.nic.in/sites/default/files/file-uploads/ctocpas/Packaged%20Toned%20Milk.pdf">consumer affairs</a>. survey numbers from <a href="https://fssai.gov.in/upload/press_release/2018/11/5beaab0190f20Press_Release_Milk_Survey_Report_13_11_2018.pdf">fssai</a>, <a href="https://science.thewire.in/health/india-milk-survey-safety-quality/">the wire science</a> and <a href="https://eng.ruralvoice.in/national/milk-quality-concerns-deepen-37-pc-of-samples-fail-fssai-standards-in-fy26-over-11700-cases-filed.html">rural voice</a>. home tests from <a href="https://www.downtoearth.org.in/health/how-to-check-if-your-milk-is-adulterated-57584">down to earth</a>, using fssai's booklet. milk after exercise from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2569005">a 2008 review</a>. daily amounts from <a href="https://www.stackumbrella.com/informative/how-much-milk-is-enough-every-day-check-indias-2024-nutrition-guidelines">a report on icmr-nin's 2024 guidelines</a>. uht milk from <a href="https://amul.com/products/amul-uhttaaza-info.php">amul</a> and <a href="https://www.tetrapak.com/en-gb/insights/food-categories/dairy/uht-faq">tetra pak</a>, who sell it. raw milk sellers from <a href="https://public-pages-files-2025.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2022.1058384/pdf">a 2022 study</a>, boiling and brucellosis from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12116086/">a 2025 study</a>, the 2 hour rule from the <a href="https://www.fda.gov/food/buy-store-serve-safe-food/dangers-raw-milk-unpasteurized-milk-can-pose-serious-health-risk">fda</a>, and seller registration from <a href="https://www.foodtechnetwork.in/fssai-directs-independent-milk-producers-and-vendors-to-obtain-mandatory-registration/">foodtechnetwork</a>. babies from the <a href="https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/cows-milk-and-milk-alternatives.html">cdc</a>. lactose from <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/eating-diet-nutrition">niddk</a>. foam from <a href="https://ricardocuisine.com/en/articles/food-chemistry/521-the-facts-about-milk-foam">ricardo</a>. brand details come from brand websites, store listings and news reports, checked in december 2026. not linked to any milk brand.</p>
+<p>the milk types and minimum fat come from <a href="https://fssai.gov.in/upload/uploadfiles/files/2_%20Chapter%202_1%20(Dairy%20products%20and%20analogues).pdf">fssai</a>. raw milk safety from the <a href="https://cdc.gov/food-safety/foods/raw-milk.html">cdc</a>. a2 from <a href="https://mail.fssai.gov.in/upload/uploadfiles/files/FAQs_Get_Food_Fact_Right_Milk_06_05_2019.pdf">fssai's milk faq</a>. boiling from <a href="https://www.theweek.in/news/health/2025/12/05/fact-check-should-you-stop-boiling-packaged-milk.amp.html">the week</a> and <a href="https://consumeraffairs.nic.in/sites/default/files/file-uploads/ctocpas/Packaged%20Toned%20Milk.pdf">consumer affairs</a>. fortified milk from <a href="https://mail.fssai.gov.in/upload/uploadfiles/files/FAQs_Get_Food_Fact_Right_Milk_06_05_2019.pdf">fssai</a> and the organic logo from <a href="https://fssai.gov.in/cms/organic-food.php">fssai</a>. survey numbers from <a href="https://fssai.gov.in/upload/press_release/2018/11/5beaab0190f20Press_Release_Milk_Survey_Report_13_11_2018.pdf">fssai</a>, <a href="https://science.thewire.in/health/india-milk-survey-safety-quality/">the wire science</a> and <a href="https://eng.ruralvoice.in/national/milk-quality-concerns-deepen-37-pc-of-samples-fail-fssai-standards-in-fy26-over-11700-cases-filed.html">rural voice</a>. home tests from <a href="https://www.downtoearth.org.in/health/how-to-check-if-your-milk-is-adulterated-57584">down to earth</a>, using fssai's booklet. milk after exercise from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2569005">a 2008 review</a>. daily amounts from <a href="https://www.stackumbrella.com/informative/how-much-milk-is-enough-every-day-check-indias-2024-nutrition-guidelines">a report on icmr-nin's 2024 guidelines</a>. uht milk from <a href="https://amul.com/products/amul-uhttaaza-info.php">amul</a> and <a href="https://www.tetrapak.com/en-gb/insights/food-categories/dairy/uht-faq">tetra pak</a>, who sell it. raw milk sellers from <a href="https://public-pages-files-2025.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2022.1058384/pdf">a 2022 study</a>, boiling and brucellosis from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12116086/">a 2025 study</a>, the 2 hour rule from the <a href="https://www.fda.gov/food/buy-store-serve-safe-food/dangers-raw-milk-unpasteurized-milk-can-pose-serious-health-risk">fda</a>, and seller registration from <a href="https://www.foodtechnetwork.in/fssai-directs-independent-milk-producers-and-vendors-to-obtain-mandatory-registration/">foodtechnetwork</a>. babies from the <a href="https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/cows-milk-and-milk-alternatives.html">cdc</a>. lactose from <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/eating-diet-nutrition">niddk</a>. foam from <a href="https://ricardocuisine.com/en/articles/food-chemistry/521-the-facts-about-milk-foam">ricardo</a>. brand details come from brand websites, store listings and news reports, checked in december 2026. not linked to any milk brand.</p>
 </footer>
 <script src="india-map.js"></script>
 <script src="milk-data.js"></script>
@@ -302,19 +325,21 @@ const show=i=>{const k=kinds[i];
 kinds.forEach((_,i)=>$('k'+i).onclick=()=>show(i));show(2);
 
 /* ---- four glasses ---- */
-const glass=(cream,germs,box)=>{
- const body=box?'<path d="M22 34h96v112H22z" fill="#fff" stroke="#0026f5" stroke-width="4"/><path d="M22 34l14-20h68l14 20z" fill="#0026f5" stroke="#0026f5" stroke-width="4" stroke-linejoin="round"/>'
+const glass=(cream,germs,box)=>{/* germs: 1 alive, 2 dead. box: 1 carton, 2 bottle */
+ const body=box===2?'<path d="M54 14h32v24q24 12 24 34v74H30V72q0-22 24-34z" fill="#fff" stroke="#0026f5" stroke-width="4" stroke-linejoin="round"/><path d="M52 8h36v13H52z" fill="#0026f5"/>':box?'<path d="M22 34h96v112H22z" fill="#fff" stroke="#0026f5" stroke-width="4"/><path d="M22 34l14-20h68l14 20z" fill="#0026f5" stroke="#0026f5" stroke-width="4" stroke-linejoin="round"/>'
  :'<path d="M18 14h104l-12 132H30z" fill="#fff" stroke="#0026f5" stroke-width="4" stroke-linejoin="round"/>';
  let s='';
  if(cream==='top')s='<path d="M21 34h98l-2.400 26C104 68 96 56 82 62S56 68 44 61 30 64 23.300 58Z" fill="#ffd34d"/>';
- else for(let r=0;r<6;r++)for(let c=0;c<5;c++)s+=`<circle cx="${42+c*14+(r%2?4:-2)}" cy="${48+r*16}" r="2.800" fill="#e8b100"/>`;
- if(germs)s+=[[48,88],[88,82],[66,108],[94,116],[46,126]].map(([x,y])=>`<g transform="translate(${x} ${y})" stroke="#000" stroke-width="2.500" stroke-linecap="round"><path d="M-9 0H9M0-9V9M-6-6L6 6M6-6L-6 6"/><circle r="5" fill="#000"/></g>`).join('');
+ else for(let r=box===2?2:0;r<6;r++)for(let c=0;c<5;c++)s+=`<circle cx="${42+c*14+(r%2?4:-2)}" cy="${48+r*16}" r="2.800" fill="#e8b100"/>`;
+ if(germs)s+=[[48,88],[88,82],[66,108],[94,116],[46,126]].map(([x,y])=>`<g transform="translate(${x} ${y})" stroke="${germs===2?'#c9c9c9':'#000'}" stroke-width="2.500" stroke-linecap="round"><path d="M-9 0H9M0-9V9M-6-6L6 6M6-6L-6 6"/><circle r="5" fill="${germs===2?'#c9c9c9':'#000'}"/>${germs===2?'<path d="M-8 8L8-8" stroke="#0026f5" stroke-width="3"/>':''}</g>`).join('');
  return `<svg viewBox="0 0 140 154" aria-hidden="true">${body}${s}</svg>`};
 $('four').innerHTML=[
 [glass('top',1),'raw (non-pasteurised)','straight from the animal, not heated. it can carry germs, so always boil it first.'],
-[glass('top'),'pasteurised','heated to kill the germs, then cooled fast. most packet milk is this. keep it in the fridge.'],
+[glass('top',2),'pasteurised','heated to kill the germs, then cooled fast. most packet milk is this. keep it in the fridge.'],
+[glass('',0,1),'uht (tetra pack)','heated much hotter for a few seconds and sealed. no fridge needed until you open it.'],
+[glass('top'),'non-homogenised','the fat is left as it is, so a layer of malai rises to the top. just shake or stir it. some packs say "unhomogenised" or "cream top".'],
 [glass(),'homogenised',"the fat is broken into tiny bits, so malai doesn't float on top. smoother, with the same nutrition."],
-[glass('',0,1),'uht (tetra pack)','heated much hotter for a few seconds and sealed. no fridge needed until you open it.']
+[glass('',0,2),'sterilised','heated for longer inside a sealed bottle or pack. it can stay out of the fridge for a month or more, until you open it.']
 ].map(([s,h,p])=>`<div>${s}<h3>${h}</h3><p>${p}</p></div>`).join('');
 
 /* ---- which milk for me ---- */
@@ -328,7 +353,7 @@ const uses={
 'chai':[['full','std'],'full cream or standardised',"more fat makes chai thick and creamy, and you need less milk to get there.","if you have 3 or 4 cups a day, toned is a fair choice. just let it boil a little longer."],
 'coffee':[['full','toned'],'full cream for creamy, toned for frothy',"fat makes foam soft and silky, which is what you want in a cappuccino or latte. milk with less fat makes more foam, but it's stiffer and drier.",'start with cold milk from the fridge when you froth.'],
 'dahi at home':[['full','std'],'full cream or standardised',"more fat and more milk solids give you thicker, creamier dahi. toned milk sets too, it's just lighter.",'buffalo milk makes the thickest dahi.'],
-'paneer or kheer':[['full','buf'],'full cream or buffalo',"you get more paneer from the same litre, and kheer gets thick faster.","want malai too? pick a packet that doesn't say homogenised."],
+'paneer or kheer':[['full','buf'],'full cream or buffalo',"you get more paneer from the same litre, and kheer gets thick faster.","want malai too? look for non-homogenised milk."],
 'losing weight':[['dbl','toned'],'double toned or toned',"half a litre of full cream is about 430 calories. half a litre of double toned is about 230, with about the same protein.",'watch the sugar you add. it can cancel out what you saved.'],
 'little kids':[['full'],'full cream, but only after their first birthday',"babies under 1 shouldn't have cow's milk as a drink. from 1 to 2, they need the fat to grow.","too much milk can fill them up and leave less room for food. ask your child's doctor how much is right."],
 'my parents':[['toned'],'toned',"it keeps the protein and calcium, with less fat than full cream.","india's guidelines suggest about 400 ml of milk and curd a day after 60. if they're eating very little, full cream may suit them better. ask their doctor."],
